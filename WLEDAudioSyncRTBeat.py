@@ -133,9 +133,13 @@ class BeatDetector:
             if args.verbose:
                 self.spinner.print_bpm(bpm, dbs)
 
-            # Only transmit a new BPM if the bpm has actually changed
-            bpm_rounded = round(bpm)
-            self.server.set_bpm(bpm_rounded)
+            # Only transmit the BPM if it is loud enough and not just background noise
+            if dbs > -50:
+                # Only transmit a new BPM if the bpm has actually changed
+                bpm_rounded = round(bpm)
+                self.server.set_bpm(bpm_rounded)
+            else:
+                self.server.stop()
 
 
         return None, pyaudio.paContinue  # Tell pyAudio to continue
