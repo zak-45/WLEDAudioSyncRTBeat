@@ -1,6 +1,4 @@
-pyaudio~=0.2.14
-aubio~=0.4.9
-python-osc
-numpy~=2.2.2
-imageio
-requests~=2.32.3
+madmom @ git+https://github.com/CPJKU/madmom.git@27f032e8947204902c675e5e341a3faf5dc86dae
+numpy~=2.2
+python-dotenv~=1.0
+requests~=2.32
